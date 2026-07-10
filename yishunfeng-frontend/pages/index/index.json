@@ -1,0 +1,7 @@
+{
+  "defaultTitle": "首页",
+  "usingComponents": {
+    "container": "antd-mini/es/Container/index",
+    "tab-bar": "antd-mini/es/TabBar/index"
+  }
+}

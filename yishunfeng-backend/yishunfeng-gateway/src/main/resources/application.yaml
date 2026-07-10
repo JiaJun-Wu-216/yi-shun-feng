@@ -1,0 +1,85 @@
+server:
+  port: 8888
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: yishunfeng-gateway-server
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: yishunfeng
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              # 启用服务发现功能
+              enabled: true
+              # 服务名转小写
+              lower-case-service-id: true
+          routes:
+            # 账户服务API代理
+            - id: yishunfeng-account-server
+              uri: lb://yishunfeng-account-server
+              predicates:
+                - Path=/api/account/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 库存服务API代理
+            - id: yishunfeng-storage-server
+              uri: lb://yishunfeng-storage-server
+              predicates:
+                - Path=/api/storage/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 行程服务
+            - id: yishunfeng-stroke-server
+              uri: lb://yishunfeng-stroke-server
+              predicates:
+                - Path=/api/stroke/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 订单服务
+            - id: yishunfeng-order-server
+              uri: lb://yishunfeng-order-server
+              predicates:
+                - Path=/api/order/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 支付管理
+            - id: yishunfeng-payment-server
+              uri: lb://yishunfeng-payment-server
+              predicates:
+                - Path=/api/payment/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 存储管理
+            - id: yishunfeng-storage-server
+              uri: lb://yishunfeng-storage-server
+              predicates:
+                - Path=/api/storage/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 通知服务
+            - id: yishunfeng-notice-server
+              uri: lb://yishunfeng-notice-server
+              predicates:
+                - Path=/api/notice/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+            # 消息推送服务 websocket代理
+            - id: yishunfeng-notice-service-ws
+              uri: lb:ws://yishunfeng-notice-service
+              predicates:
+                - Path=/api/ws/**
+              filters:
+                - StripPrefix=1 # 过滤器，去掉第一个路径前缀（即去掉 /api）
+#            default-filters:
+#              - TokenAuth=/account/api/login;/account/api/register;/payment/api/nofify

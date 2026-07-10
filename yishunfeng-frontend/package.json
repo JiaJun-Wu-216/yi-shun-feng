@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@mini-types/alipay": "^3"
+  },
+  "dependencies": {
+    "antd-mini": "^3.4.3"
+  }
+}
